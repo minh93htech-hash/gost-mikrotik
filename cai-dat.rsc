@@ -1,10 +1,10 @@
 # cai-dat.rsc - CAI TAT CA CHI TREN ROUTER: proxy GOST + trang quan ly tieng Viet (gost-panel)
 # Cai tren router moi (Terminal):
-#   /tool fetch url=https://github.com/minh93htech-hash/gost-mikrotik/releases/latest/download/cai-dat.rsc
+#   /tool fetch url=https://raw.githubusercontent.com/minh93htech-hash/gost-mikrotik/main/cai-dat.rsc
 #   /import cai-dat.rsc
 # Khong can may Windows, khong can sua file. Script tu:
 #   - dem cac phien PPPoE ten pppoe-out1, pppoe-out2, ... -> moi phien mot proxy (HTTP + SOCKS5, cong 45678)
-#   - nhan biet loai chip, lay dung ban gost-panel (file da keo vao gpanel-cfg, neu khong co thi tai tu $nguon = GitHub)
+#   - nhan biet loai chip, lay dung ban gost-panel (file da keo vao gpanel-cfg, neu khong co thi tai tu $nguon = GitHub; tai thang file phat hanh (releases) loi "too big field size" vi chuyen huong qua dai)
 #   - dung mang, tuong lua, 2 container; gost-panel tu sinh cau hinh GOST voi mat khau ngau nhien
 # Xong: tu may trong LAN mo http://172.30.1.2:8080 (lan dau hoi dat mat khau trang), bam "Xuat danh sach" de lay proxy.
 #
@@ -19,7 +19,7 @@
   :local mbps 50                  ;# toc do toi da moi proxy (0 = khong gioi han); doi sau tren trang quan ly
   :local port 45678
   :local pppoePrefix "pppoe-out"
-  :local nguon "https://github.com/minh93htech-hash/gost-mikrotik/releases/latest/download"  ;# noi tai gost-panel-amd64/-arm64/-armv7; "" = chi dung file keo vao gpanel-cfg
+  :local nguon "https://raw.githubusercontent.com/minh93htech-hash/gost-mikrotik/main/dist"  ;# noi tai gost-panel-amd64/-arm64/-armv7; "" = chi dung file keo vao gpanel-cfg
   :local imageGost "gogost/gost:3.3.3"
   :local imagePanel "alpine:3.20"
 

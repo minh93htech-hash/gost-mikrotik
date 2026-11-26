@@ -13,7 +13,7 @@ Biến mỗi phiên PPPoE của router MikroTik thành một proxy **HTTP + SOCK
 Dán vào Terminal của router:
 
 ```
-/tool fetch url=https://github.com/minh93htech-hash/gost-mikrotik/releases/latest/download/cai-dat.rsc
+/tool fetch url=https://raw.githubusercontent.com/minh93htech-hash/gost-mikrotik/main/cai-dat.rsc
 /import cai-dat.rsc
 ```
 
@@ -32,7 +32,7 @@ Mặc định: mỗi phiên một proxy, cổng `45678`, tối đa 50 Mbps (đ�
 ## Gỡ bỏ
 
 ```
-/tool fetch url=https://github.com/minh93htech-hash/gost-mikrotik/releases/latest/download/99-go-bo.rsc
+/tool fetch url=https://raw.githubusercontent.com/minh93htech-hash/gost-mikrotik/main/99-go-bo.rsc
 /import 99-go-bo.rsc
 ```
 
@@ -43,12 +43,14 @@ Thư mục `gost-cfg` (cấu hình, tài khoản khách) và `gpanel-cfg` trong 
 - Chỉ mở trang quản lý trong LAN (hoặc qua VPN). Không mở cổng 8080 / 18080 ra internet.
 - Khách dùng proxy bị chặn vào LAN, router và trang quản lý.
 
-## Tệp trong bản phát hành
+## Tệp
+
+Router tải từ `raw.githubusercontent.com` (nhánh `main`): tải từ trang Releases bằng `/tool fetch` bị lỗi "too big field size" do GitHub chuyển hướng sang địa chỉ quá dài.
 
 | Tệp | Dùng cho |
 |---|---|
 | `cai-dat.rsc` | Script cài |
 | `99-go-bo.rsc` | Script gỡ |
-| `gost-panel-amd64` / `-arm64` / `-armv7` | Trang quản lý cho x86 / ARM64 / ARM 32-bit (script tự tải đúng bản) |
+| `dist/gost-panel-amd64` / `-arm64` / `-armv7` | Trang quản lý cho x86 / ARM64 / ARM 32-bit (script tự tải đúng bản) |
 
 Đã chạy thử trên RouterOS 7.23.1 x86. Chưa thử trên router ARM thật.
