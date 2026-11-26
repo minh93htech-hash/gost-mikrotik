@@ -161,7 +161,9 @@
   # ---------- 3. Mang + tai khoan RouterOS cho panel (giong 04-panel.rsc) ----------
   /interface/veth add name=veth-gpanel address=($pnet . "2/24") gateway=($pnet . "1") comment=$nhan
   /ip/address add address=($pnet . "1/24") interface=veth-gpanel comment=$nhan
-  :if ([:len [/user/group find where name="gost-panel"]] = 0) do={ /user/group add name=gost-panel policy=api,read,write comment=$nhan }
+  # test: panel ping 8.8.8.8 qua tung phien khi kiem tra proxy
+  :if ([:len [/user/group find where name="gost-panel"]] = 0) do={ /user/group add name=gost-panel policy=api,read,write,test comment=$nhan }
+  /user/group set [find where name="gost-panel"] policy=api,read,write,test
   :if ([:len [/user find where name="gost-panel"]] > 0) do={ /user remove [find where name="gost-panel"] }
   :local svc [:pick [/ip/service find where name="api" and dynamic=no] 0]
   :if ([/ip/service get $svc disabled]) do={
