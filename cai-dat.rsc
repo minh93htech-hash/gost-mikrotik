@@ -88,7 +88,11 @@
 
   :local giuYaml ([:len [/file find where name="gost-cfg/gost.yaml"]] > 0)
   :local pppoeCo 0
-  :for i from=1 to=$soProxy do={ :if ([:len [/interface find where name=($pppoePrefix . $i)]] > 0) do={ :set pppoeCo ($pppoeCo + 1) } }
+  :local nums ({})
+  :for i from=1 to=$soProxy do={ :if ([:len [/interface find where name=($pppoePrefix . $i)]] > 0) do={ :set pppoeCo ($pppoeCo + 1); :set nums ($nums, $i) } }
+  # Giu cho san 20 IP du tru tren veth-gost: them proxy sau (trang quan ly) khong phai khoi dong lai GOST
+  :local duTru ($soProxy + 20)
+  :if (($hostStart + $duTru) > 254) do={ :set duTru (254 - $hostStart) }
   :put ("Chip " . $arch . ", " . $soProxy . " proxy (" . $pppoeCo . " phien PPPoE co san), " . $mbps . " Mbps, cong " . $port)
 
   # ---------- 1. File cau hinh panel ----------
@@ -101,6 +105,7 @@
   # cai-dat.json chi co tham so; panel tu sinh mat khau (xem panel/init.go), giu mat khau trang neu cai lai.
   :local ini ({})
   :set ($ini->"proxy_count") $soProxy
+  :set ($ini->"proxy_nums") $nums
   :set ($ini->"limit_mbps") $mbps
   :set ($ini->"net") $net
   :set ($ini->"host_start") $hostStart
@@ -122,7 +127,7 @@
   # ---------- 2. Mang cho proxy (giong 02-mang-gost.rsc) ----------
   :if ([:len [/interface/list find where name="PROXY-WAN"]] = 0) do={ /interface/list add name=PROXY-WAN comment=$nhan }
   :local addrs ($net . $apiHost . "/24")
-  :for i from=1 to=$soProxy do={ :set addrs ($addrs . "," . $net . ($hostStart + $i) . "/24") }
+  :for i from=1 to=$duTru do={ :set addrs ($addrs . "," . $net . ($hostStart + $i) . "/24") }
   /interface/veth add name=veth-gost address=$addrs gateway=($net . "1") comment=$nhan
   /ip/address add address=($net . "1/24") interface=veth-gost comment=$nhan
   # Tra loi ve LAN / container di bang main - dat TRUOC rule theo IP nguon (thieu thi may LAN dung proxy
@@ -248,9 +253,9 @@
   /container start $cg
   :delay 3s
 
-  :log info ($nhan . ": cai dat xong " . $soProxy . " proxy")
+  :log info ($nhan . ": cai dat xong " . $pppoeCo . " proxy")
   :put "================================================================"
-  :put ("XONG: " . $soProxy . " proxy, IP " . $net . ($hostStart + 1) . " - " . $net . ($hostStart + $soProxy) . ", cong " . $port)
+  :put ("XONG: " . $pppoeCo . " proxy (moi phien PPPoE mot proxy), cong " . $port . ". Quay them phien " . $pppoePrefix . "N sau nay: trang quan ly tu them proxy.")
   :put "Tu may trong LAN mo:  http://172.30.1.2:8080"
   :put "Lan dau trang hoi dat mat khau quan tri. Bam \"Xuat danh sach\" de lay proxy giao khach."
   :put "================================================================"

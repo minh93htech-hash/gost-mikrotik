@@ -30,6 +30,7 @@ Mặc định: mỗi phiên một proxy, cổng `45678`, tối đa 50 Mbps (đ�
 - Danh sách proxy: IP ra internet, phiên PPPoE lên / rớt, tài khoản khách.
 - Đổi mật khẩu khách, đổi tốc độ, bật / tắt proxy, **Đổi IP** (quay lại phiên PPPoE).
 - Xuất danh sách: `IP:cổng:tài khoản:mật khẩu`, `http://…`, `socks5://…`, bảng Excel.
+- **Thêm proxy** khi quay thêm phiên PPPoE (`pppoe-out11`, …): trang tự thấy và tự thêm trong khoảng 1 phút (tắt được), hoặc bấm nút **Thêm proxy**. Không cần gỡ / cài lại. Router giữ sẵn 20 IP dự trữ; vượt dự trữ thì trang báo trước vì phải khởi động lại GOST (khách bị ngắt 1–2 giây).
 
 ## Gỡ bỏ
 
