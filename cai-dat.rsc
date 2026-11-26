@@ -71,13 +71,18 @@
   :if ([:len [/file find where name="gpanel-cfg"]] = 0) do={ /file add name=gpanel-cfg type=directory }
   :if ([:len [/file find where name="gost-cfg"]] = 0) do={ /file add name=gost-cfg type=directory }
   :local bin ("gpanel-cfg/gost-panel-" . $ban)
+  # File panel keo vao ngoai cung Files (khong vao thu muc) -> tu chuyen vao gpanel-cfg
+  :if (([:len [/file find where name=$bin]] = 0) and ([:len [/file find where name=("gost-panel-" . $ban)]] > 0)) do={
+    /file set ("gost-panel-" . $ban) name=$bin
+    :delay 1s
+  }
   :if (([:len [/file find where name=$bin]] = 0) and ([:len $nguon] > 0)) do={
     :put ("Dang tai gost-panel-" . $ban . " ...")
     /tool fetch url=($nguon . "/gost-panel-" . $ban) dst-path=$bin
     :delay 2s
   }
   :if ([:len [/file find where name=$bin]] = 0) do={
-    :error ("Thieu file " . $bin . ": dat bien nguon (dia chi tai) o dau script, hoac keo file gost-panel-" . $ban . " vao thu muc gpanel-cfg trong Files.")
+    :error ("Thieu file " . $bin . ": keo file gost-panel-" . $ban . " vao Files cua router (ngoai cung hoac trong gpanel-cfg) roi chay lai.")
   }
   :if ([/file get $bin size] < 1000000) do={ :error ("File " . $bin . " qua nho (tai loi?): xoa di roi chay lai.") }
 

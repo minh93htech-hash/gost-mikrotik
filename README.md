@@ -23,6 +23,13 @@ Xong, từ máy trong LAN mở **http://172.30.1.2:8080**: đặt mật khẩu q
 
 Mặc định: mỗi phiên một proxy, cổng `45678`, tối đa 50 Mbps (đổi trên trang). Muốn khác thì tải `cai-dat.rsc` về, sửa các biến ở đầu file rồi `/import`.
 
+**Cài bằng cách kéo file** (router không ra được GitHub, hoặc kho để riêng tư):
+1. Xem loại chip: Winbox → **System → Resources** → dòng *Architecture Name* (hoặc Terminal: `/system/resource print`).
+   `arm64` → `gost-panel-arm64` · `arm` → `gost-panel-armv7` · `x86_64` → `gost-panel-amd64`.
+2. Lấy 2 file: `cai-dat.rsc` và file panel đúng chip (trên GitHub: mở file → nút tải xuống; file panel nằm trong `dist/`).
+3. Winbox → **Files** → kéo cả 2 file thả vào cửa sổ (ngoài cùng, không cần thư mục; script tự chuyển file panel vào `gpanel-cfg`).
+4. Terminal: `/import cai-dat.rsc` — có file panel sẵn thì script không tải gì từ mạng.
+
 ## Trang quản lý làm được gì
 
 - Danh sách proxy: IP ra internet, phiên PPPoE lên / rớt, tài khoản khách.
