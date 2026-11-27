@@ -33,6 +33,7 @@ Mặc định: mỗi phiên một proxy, cổng `45678`, tối đa 50 Mbps (đ�
 - **Kiểm tra**: nút Kiểm tra trên từng dòng (hoặc Kiểm tra tất cả) — phiên PPPoE, IP có phải CGNAT / IP riêng (khách ngoài không vào được), định tuyến trên router, GOST, ping qua phiên, và đi thử qua chính proxy ra internet.
 - **Cài đặt**: xoay IP theo lịch (5 phút – 1 ngày, tất cả hoặc chọn proxy, lần lượt từng proxy, có lịch sử), báo Telegram khi phiên rớt / lên lại và sau mỗi vòng xoay, chặn proxy gửi mail cổng 25 (chống spam).
 - Tự chặn rò rỉ: proxy không bao giờ ra internet bằng đường WAN chính của router, kể cả khi thiếu định tuyến.
+- UDP qua SOCKS5 (game, gọi thoại, HTTP/3): mặc định bật, tắt được trong Cài đặt. Router mở cổng UDP 46000–46099 trên IP của từng proxy.
 - **Xóa proxy**: nút đỏ Xóa trên từng dòng (giữ nguyên phiên PPPoE; trang không tự tạo lại proxy đã xóa).
 - **Thêm proxy** khi quay thêm phiên PPPoE (`pppoe-out11`, …): trang tự thấy và tự thêm trong khoảng 1 phút (tắt được), hoặc bấm nút **Thêm proxy**. Không cần gỡ / cài lại. Router giữ sẵn 20 IP dự trữ; vượt dự trữ thì trang báo trước vì phải khởi động lại GOST (khách bị ngắt 1–2 giây).
 
