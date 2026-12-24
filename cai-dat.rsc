@@ -183,7 +183,10 @@
   :if ([/ip/service get $svc disabled]) do={
     :put "CANH BAO: dich vu api (8728) dang tat - nut Doi IP tren trang se khong chay. Bat: /ip/service enable api"
   } else={
-    :local a [/ip/service get $svc address]
+    # RouterOS 7.24 doi ten "address" thanh "available-from" (get ... address tra ve rong) -> doc ca hai
+    :local sm [/ip/service get $svc]
+    :local a ($sm->"available-from")
+    :if ([:len $a] = 0) do={ :set a ($sm->"address") }
     :if ([:len $a] > 0) do={
       :local has false
       :foreach x in=$a do={ :if (($x = ($pnet . "2/32")) or ($x = ($pnet . "0/24"))) do={ :set has true } }
