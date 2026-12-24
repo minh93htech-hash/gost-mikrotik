@@ -51,6 +51,16 @@
     :error "Con container gost-proj tu lan cai truoc: /import 99-go-bo.rsc truoc."
   }
 
+  # Dong ho sai -> chung chi Docker Hub bi coi la chua / het hieu luc -> container bao "auth error" (gap that 24/12/2026).
+  # Kiem tra truoc khi tao bat cu thu gi. Loi khac (vd router thieu CA) thi bo qua, khong chan cai.
+  :onerror e in={
+    /tool fetch url="https://auth.docker.io/token\?service=registry.docker.io" check-certificate=yes output=none
+  } do={
+    :if ([:typeof [:find $e "cert not valid"]] != "nil") do={
+      :error ("DONG HO ROUTER SAI (" . [/system clock get date] . " " . [/system clock get time] . "). Chay: /system ntp client set enabled=yes servers=time.cloudflare.com,pool.ntp.org  - cho 30 giay roi chay lai /import cai-dat.rsc")
+    }
+  }
+
   # So proxy = so lon nhat trong ten pppoe-outX
   :if ($soProxy = 0) do={
     :foreach i in=[/interface find where name~("^" . $pppoePrefix . "[0-9]+\$")] do={
