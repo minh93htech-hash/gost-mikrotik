@@ -68,4 +68,4 @@ Thư mục `gost-cfg` (cấu hình, tài khoản khách) và `gpanel-cfg` trong 
 | `99-go-bo.rsc` | Script gỡ |
 | `dist/gost-panel-amd64` / `-arm64` / `-armv7` | Trang quản lý cho x86 / ARM64 / ARM 32-bit (script tự chọn; kéo tay thì đúng 1 file theo chip) |
 
-Đã chạy thử trên RouterOS 7.23.1 x86. Chưa thử trên router ARM thật.
+Đã chạy thử trên RouterOS 7.23.1 và 7.24.2 x86. Chưa thử trên router ARM thật.

@@ -205,8 +205,8 @@
   :set new ($new, [/ip/firewall/filter add chain=input in-interface=veth-gpanel connection-state=new action=drop comment=$nhan])
   :set new ($new, [/ip/firewall/filter add chain=input in-interface=veth-gost connection-state=new action=drop comment=$nhan])
   # tu internet (phien PPPoE) khong vao Web API va trang quan ly
-  :set new ($new, [/ip/firewall/filter add chain=forward in-interface-list=PROXY-WAN dst-address=($net . $apiHost) action=drop comment=$nhan])
-  :set new ($new, [/ip/firewall/filter add chain=forward in-interface-list=PROXY-WAN dst-address=($pnet . "0/24") action=drop comment=$nhan])
+  :set new ($new, [/ip/firewall/filter add chain=forward in-interface-list=PROXY-WAN dst-address=($net . $apiHost) connection-state=new action=drop comment=$nhan])
+  :set new ($new, [/ip/firewall/filter add chain=forward in-interface-list=PROXY-WAN dst-address=($pnet . "0/24") connection-state=new action=drop comment=$nhan])
   # khach mua proxy khong duoc vao LAN, router, mang noi bo nha mang
   :set new ($new, [/ip/firewall/filter add chain=forward src-address=($net . "0/24") dst-address-list=GOST-NOI-BO connection-state=new action=drop comment=$nhan])
   :if ([:len $old] > 0) do={
