@@ -209,6 +209,18 @@
   :set new ($new, [/ip/firewall/filter add chain=forward in-interface-list=PROXY-WAN dst-address=($pnet . "0/24") connection-state=new action=drop comment=$nhan])
   # khach mua proxy khong duoc vao LAN, router, mang noi bo nha mang
   :set new ($new, [/ip/firewall/filter add chain=forward src-address=($net . "0/24") dst-address-list=GOST-NOI-BO connection-state=new action=drop comment=$nhan])
+  # panel dang o che do khong mat khau (cai lai giu panel.json, gost.yaml): dung rule chan IP la TRUOC khi GOST chay
+  :if ([:len [/file find where name="gpanel-cfg/panel.json"]] > 0) do={
+    :local mo false
+    :onerror e in={
+      :local pj [:deserialize from=json value=[/file get "gpanel-cfg/panel.json" contents]]
+      :if (($pj->"open") = true) do={ :set mo true }
+    } do={ :set mo true }
+    :if ($mo) do={
+      :foreach d in={"10.0.0.0/8";"172.16.0.0/12";"192.168.0.0/16"} do={ /ip/firewall/address-list add list=GOST-CHO-PHEP address=$d comment=$nhan }
+      :set new ($new, [/ip/firewall/filter add chain=forward dst-address=($net . "0/24") src-address-list=!GOST-CHO-PHEP connection-state=new action=drop comment=$nhan])
+    }
+  }
   :if ([:len $old] > 0) do={
     :foreach r in=$new do={ /ip/firewall/filter move $r destination=[:pick $old 0] }
   }
