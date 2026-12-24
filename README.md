@@ -10,7 +10,14 @@ Biến mỗi phiên PPPoE của router MikroTik thành một proxy **HTTP + SOCK
 - Đã quay các phiên PPPoE tên `pppoe-out1`, `pppoe-out2`, …, mỗi phiên một IP public.
 - Router ra được internet, đồng hồ đúng (NTP), dịch vụ `api` (8728) đang bật.
 
-Kho này **riêng tư**: router không tự tải được, cài bằng cách kéo file (mục dưới).
+Dán vào Terminal của router (Winbox → **New Terminal**):
+
+```
+/tool fetch url=https://raw.githubusercontent.com/minh93htech-hash/gost-mikrotik/main/cai-dat.rsc
+/import cai-dat.rsc
+```
+
+Script tự nhận loại chip và tự tải đúng bản trang quản lý.
 
 Lần đầu trên router chưa bật container: script nhắc **bấm nút trên router trong 5 phút**, router khởi động lại, rồi chạy lại lệnh `/import cai-dat.rsc`.
 
@@ -18,12 +25,12 @@ Xong, từ máy trong LAN mở **http://172.30.1.2:8080**: đặt mật khẩu q
 
 Mặc định: mỗi phiên một proxy, cổng `45678`, tối đa 50 Mbps (đổi trên trang). Muốn khác thì tải `cai-dat.rsc` về, sửa các biến ở đầu file rồi `/import`.
 
-### Cài bằng cách kéo file
+### Cách khác: kéo file (router không tải được từ GitHub)
 1. Xem loại chip: Winbox → **System → Resources** → dòng *Architecture Name* (hoặc Terminal: `/system/resource print`).
    `arm64` → `gost-panel-arm64` · `arm` → `gost-panel-armv7` · `x86_64` → `gost-panel-amd64`.
 2. Lấy 2 file: `cai-dat.rsc` và file panel đúng chip (trên GitHub: mở file → nút tải xuống; file panel nằm trong `dist/`).
 3. Winbox → **Files** → kéo cả 2 file thả vào cửa sổ (ngoài cùng, không cần thư mục; script tự chuyển file panel vào `gpanel-cfg`).
-4. Terminal: `/import cai-dat.rsc` — có file panel sẵn thì script không tải gì từ mạng.
+4. Terminal: `/import cai-dat.rsc` — có file panel sẵn thì script không tải từ GitHub (vẫn cần internet để tải 2 image container).
 
 ## Trang quản lý làm được gì
 
@@ -39,7 +46,10 @@ Mặc định: mỗi phiên một proxy, cổng `45678`, tối đa 50 Mbps (đ�
 
 ## Gỡ bỏ
 
-Kéo `99-go-bo.rsc` vào Files, rồi Terminal: `/import 99-go-bo.rsc`
+```
+/tool fetch url=https://raw.githubusercontent.com/minh93htech-hash/gost-mikrotik/main/99-go-bo.rsc
+/import 99-go-bo.rsc
+```
 
 Thư mục `gost-cfg` (cấu hình, tài khoản khách) và `gpanel-cfg` trong Files được giữ lại; cài lại sẽ dùng lại tài khoản khách cũ. Muốn xóa hẳn thì xóa hai thư mục đó.
 
@@ -50,12 +60,12 @@ Thư mục `gost-cfg` (cấu hình, tài khoản khách) và `gpanel-cfg` trong 
 
 ## Tệp
 
-Nếu cho router tự tải (biến `nguon`): dùng `raw.githubusercontent.com`, không dùng link Releases (`/tool fetch` lỗi "too big field size").
+Địa chỉ router tự tải nằm ở biến `nguon` đầu file `cai-dat.rsc`. Dùng `raw.githubusercontent.com`, không dùng link Releases (`/tool fetch` lỗi "too big field size").
 
 | Tệp | Dùng cho |
 |---|---|
 | `cai-dat.rsc` | Script cài |
 | `99-go-bo.rsc` | Script gỡ |
-| `dist/gost-panel-amd64` / `-arm64` / `-armv7` | Trang quản lý cho x86 / ARM64 / ARM 32-bit (kéo đúng 1 file theo chip) |
+| `dist/gost-panel-amd64` / `-arm64` / `-armv7` | Trang quản lý cho x86 / ARM64 / ARM 32-bit (script tự chọn; kéo tay thì đúng 1 file theo chip) |
 
 Đã chạy thử trên RouterOS 7.23.1 x86. Chưa thử trên router ARM thật.
